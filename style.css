@@ -1,0 +1,132 @@
+
+* { margin: 0; 
+    padding: 0; 
+    box-sizing: border-box; 
+}
+
+
+
+body {
+  background-image: linear-gradient(to right, #605dff, #fc76ea);
+  min-height: 100vh;
+  font: 600 16px/1.4 system-ui, -apple-system, Segoe UI, Roboto, Arial, sans-serif;
+  color: #fff;
+}
+
+a { 
+    text-decoration: none; 
+    color: inherit; 
+}
+/* =========== Header / Nav Shell =========== */
+.nav {
+  width: min(1100px, 90%);
+  margin: 24px auto;
+  background-image: linear-gradient(to right, #f03976, #fcb776);
+  border-radius: 20px;
+  padding: 10px 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  position: sticky;
+  top: 0;
+  z-index: 50;
+}
+
+/* Brand */
+.brand h1 {
+  font-size: 22px;
+  letter-spacing: 0.3px;
+}
+
+/* Hide the native checkbox but keep it focusable */
+.nav-toggle {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  margin: -1px;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
+
+.nav-bar ul {
+  display: flex;
+  gap: 12px;
+  list-style: none;
+}
+
+.nav-bar a {
+  display: inline-block;
+  padding: 10px 14px;
+  border-radius: 12px;
+  transition: background 0.25s ease, opacity 0.25s ease;
+}
+
+.nav-bar a:hover { background: rgba(255, 255, 255, 0.18); }
+.nav-bar a:focus-visible { outline: 2px solid #fff; outline-offset: 3px; }
+
+
+.hamburger {
+  display: none;
+  width: 34px;
+  height: 26px;
+  cursor: pointer;
+  position: relative;
+}
+
+.hamburger span {
+  position: absolute;
+  left: 0;
+  width: 34px;
+  height: 3px;
+  background: #fff;
+  border-radius: 3px;
+  transform-origin: left center;
+  transition: transform 0.25s ease, opacity 0.25s ease, top 0.25s ease;
+}
+.bar-1 { top: 2px; }
+.bar-2 { top: 11px; }
+.bar-3 { top: 20px; }
+
+@media (max-width: 768px) {
+
+  .hamburger { display: block; }
+
+
+  .nav-bar {
+    position: absolute;
+    left: 0; right: 0;
+    top: calc(100% + 6px);
+    background: #f03976;
+    border-radius: 0 0 16px 16px;
+
+    opacity: 0;
+    pointer-events: none;
+    transform: translateY(-8px);
+    transition: transform 0.25s ease, opacity 0.25s ease;
+  }
+
+  .nav-bar ul {
+    flex-direction: column;
+    gap: 4px;
+    padding: 10px 8px;
+    text-align: center;
+  }
+
+  .nav-bar a {
+    padding: 12px;
+    border-radius: 10px;
+  }
+
+
+  #nav-toggle:checked ~ .nav-bar {
+    opacity: 1;
+    pointer-events: auto;
+    transform: translateY(0);
+  }
+
+}
+.nav:hover .brand h1 { opacity: 0.95; }
+.nav-bar a:active { opacity: 0.9; }
